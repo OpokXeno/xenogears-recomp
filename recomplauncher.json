@@ -7,7 +7,7 @@
     {
       "id": "disc1",
       "label": "Your Xenogears (USA) Disc 1 (SLUS-00664): pick its .cue file with the .bin beside it, or a .chd.",
-      "help": "Disc 2: pick it in the game's own window when the game asks for it.",
+      "help": "Keep the raw .cue/.bin or .chd dump: a 2048-byte .iso or .img drops the game's streamed audio. Disc 2: pick it in the game's own window when the game asks for it.",
       "role": "disc",
       "formats": [{ "type": "file", "extensions": ["cue", "chd", "bin", "iso", "img"] }],
       "check": { "ids": ["SLUS-00664"] },
