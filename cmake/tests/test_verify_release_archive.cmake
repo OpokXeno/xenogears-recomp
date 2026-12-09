@@ -89,6 +89,7 @@ function(create_package_root platform case_name output_variable)
     file(WRITE "${_package_root}/MODS.md" "Synthetic player mod guide fixture.\n")
     file(WRITE "${_package_root}/MOD_AUTHORING.md" "Synthetic mod authoring guide fixture.\n")
     file(WRITE "${_package_root}/README.md" "Synthetic release README fixture.\n")
+    file(WRITE "${_package_root}/recomplauncher.json" "{\"format\": 1}\n")
     file(WRITE "${_package_root}/assets/placeholder.txt" "Synthetic release asset fixture.\n")
     foreach(_package IN LISTS RELEASE_MOD_PACKAGES)
         file(COPY "${_package}" DESTINATION "${_package_root}/mods/bundled")
@@ -276,6 +277,7 @@ function(assert_fixture_tree archive platform case_name)
         "MODS.md"
         "MOD_AUTHORING.md"
         "README.md"
+        "recomplauncher.json"
         "assets/placeholder.txt"
         "bios/OpenBIOS.LICENSE"
         "bios/openbios.bin"

@@ -162,6 +162,7 @@ set(_required_archive_entries
     "${PACKAGE_ROOT}/MODS.md"
     "${PACKAGE_ROOT}/MOD_AUTHORING.md"
     "${PACKAGE_ROOT}/README.md"
+    "${PACKAGE_ROOT}/recomplauncher.json"
     "${PACKAGE_ROOT}/${EXECUTABLE_NAME}")
 foreach(_license IN LISTS _runtime_license_names)
     list(APPEND _required_archive_entries "${PACKAGE_ROOT}/licenses/${_license}")
@@ -265,7 +266,8 @@ set(_required_top_level
     licenses
     MODS.md
     MOD_AUTHORING.md
-    README.md)
+    README.md
+    recomplauncher.json)
 file(GLOB _top_level_entries
     RELATIVE "${_package_directory}"
     LIST_DIRECTORIES TRUE

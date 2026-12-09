@@ -289,7 +289,7 @@ jobs:
           rm -rf "$pkg"
           mkdir -p "$pkg"
           "$LLVM_MINGW_ROOT/bin/llvm-strip" build-win/XenogearsRecomp.exe -o "$pkg/XenogearsRecomp.exe"
-          cp game.toml LICENSE README.md MODS.md MOD_AUTHORING.md "$pkg/"
+          cp game.toml LICENSE README.md MODS.md MOD_AUTHORING.md recomplauncher.json "$pkg/"
           cp -r psxrecomp/runtime/licenses "$pkg/licenses"
           cp -r build-win/bios "$pkg/bios"
           [ -d build-win/mods/bundled ] || {
