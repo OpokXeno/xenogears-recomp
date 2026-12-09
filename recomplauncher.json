@@ -1,0 +1,73 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "XenogearsRecomp",
+  "repo": "OpokXeno/xenogears-recomp",
+  "inputs": [
+    {
+      "id": "disc1",
+      "label": "Your Xenogears (USA) Disc 1 (SLUS-00664): pick its .cue file with the .bin beside it, or a .chd.",
+      "help": "Disc 2: pick it in the game's own window when the game asks for it.",
+      "role": "disc",
+      "formats": [{ "type": "file", "extensions": ["cue", "chd", "bin", "iso", "img"] }],
+      "check": { "ids": ["SLUS-00664"] },
+      "dumps": [
+        { "name": "USA (Disc 1)", "size": 718738272, "crc32": "c75e45ff" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["XenogearsRecomp.exe", "XenogearsRecomp"],
+    "args": ["--runtime-state", "{data}", "--disc", "{input:disc1}"]
+  },
+  "saves": ["{data}/memcards"],
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [{ "path": "{data}/settings.toml" }]
+    }
+  ],
+  "settings": [
+    {
+      "id": "renderer",
+      "label": "Graphics API",
+      "help": "Vulkan is the default and recommended. OpenGL is there if Vulkan doesn't work on your PC.",
+      "choices": [
+        { "label": "Vulkan", "set": { "video/renderer": "\"vulkan\"" } },
+        { "label": "OpenGL", "set": { "video/renderer": "\"opengl\"" } }
+      ],
+      "defaults": { "video/renderer": "\"vulkan\"" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Window Mode",
+      "help": "Alt+Enter switches between a window and full screen while playing.",
+      "choices": [
+        { "label": "Windowed", "set": { "video/fullscreen": "0" } },
+        { "label": "Borderless Full Screen", "set": { "video/fullscreen": "1" } },
+        { "label": "Exclusive Full Screen", "set": { "video/fullscreen": "2" } }
+      ],
+      "defaults": { "video/fullscreen": "0" }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "help": "On stops tearing. Off has the lowest delay but can tear.",
+      "choices": [
+        { "label": "On", "set": { "video/vsync": "\"on\"" } },
+        { "label": "Adaptive", "set": { "video/vsync": "\"adaptive\"" } },
+        { "label": "Off", "set": { "video/vsync": "\"immediate\"" } }
+      ],
+      "defaults": { "video/vsync": "\"on\"" }
+    }
+  ],
+  "folders": {
+    "saves": [{ "path": "{data}/memcards" }],
+    "mods": [{ "path": "{install}/mods" }]
+  },
+  "actions": [
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" }
+  ]
+}
