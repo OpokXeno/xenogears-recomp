@@ -49,7 +49,7 @@ PY
         rm -rf "$pkg"
         mkdir -p "$pkg"
         strip "$BUILD_DIR/XenogearsRecomp" -o "$pkg/XenogearsRecomp"
-        cp game.toml LICENSE README.md MODS.md MOD_AUTHORING.md "$pkg/"
+        cp game.toml LICENSE README.md MODS.md MOD_AUTHORING.md recomplauncher.json "$pkg/"
         cp -r psxrecomp/runtime/licenses "$pkg/licenses"
         cp -r "$BUILD_DIR/bios" "$pkg/bios"
         cp -r "$BUILD_DIR/assets" "$pkg/assets"
